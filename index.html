@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Generator</title>
+    <!-- Google Fonts for a clean, modern look (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Code Generator</h1>
+            <p>Enter text or a link. Links automatically become QR codes.</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-wrapper">
+                <textarea id="userInput" placeholder="Type here..." rows="3"></textarea>
+                <input type="file" id="logoUpload" accept="image/*" class="hidden-input">
+                <label for="logoUpload" class="upload-btn" title="Add logo to QR Code">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2Z"/>
+                    </svg>
+                </label>
+            </div>
+            <div id="logoPreviewContainer" class="hidden">
+                <div class="preview-left">
+                    <img id="logoPreview" src="" alt="Logo">
+                    <span class="logo-name" id="logoName"></span>
+                </div>
+                <button id="removeLogoBtn" class="icon-btn" title="Remove logo">&times;</button>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <div id="outputContainer" class="hidden">
+                <!-- We need separate canvases because libraries handle them differently -->
+                <canvas id="barcodeCanvas"></canvas>
+                <div id="qrcodeContainer"></div>
+                <div class="actions">
+                    <button id="downloadBtn" class="btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+                        </svg>
+                        Download Image
+                    </button>
+                </div>
+            </div>
+            <div id="emptyState" class="empty-state">
+                Awaiting input...
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <!-- JsBarcode for 1D barcodes -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <!-- QRCode.js for 2D QR codes -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
